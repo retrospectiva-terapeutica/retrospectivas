@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Retrospectiva da Paula</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Fraunces:opsz,wght,SOFT,WONK@9..144,700..900,100,1&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root,:root[data-theme=dark],:root[data-theme=light]{color-scheme:light;
+--bg:#f7f1e3;--ink:#242126;--soft:#5a5359;--y:#f4dc3d;--p:#e79ab6;--dk:#242126;--cr:#f7f1e3}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.big{font-family:Fraunces,Georgia,serif;font-weight:800;font-variation-settings:"SOFT" 100,"WONK" 1;letter-spacing:-.02em;line-height:1.05;margin:0}
+p{margin:0}
+.hand{font-family:Caveat,cursive;font-weight:700}
+.band{position:relative;overflow:hidden;padding-block:clamp(56px,9vw,120px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto;position:relative}
+
+/* barrinhas de progresso, como stories */
+#top{position:fixed;inset:0 0 auto;z-index:20;padding:14px max(5vw,16px) 10px;background:linear-gradient(var(--bg) 60%,transparent)}
+#bars{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;max-width:1180px;margin:0 auto}
+#bars i{height:5px;border-radius:3px;background:color-mix(in srgb,var(--ink) 16%,transparent);overflow:hidden}
+#bars b{display:block;height:100%;background:var(--ink);transform-origin:0 50%;transform:scaleX(0)}
+#who{max-width:1180px;margin:8px auto 0;font-size:13px;font-weight:600;color:var(--soft)}
+
+/* abertura */
+#hero{padding-top:clamp(96px,12vw,150px)}
+#sun{position:absolute;width:min(62vw,720px);aspect-ratio:1;border-radius:50%;background:var(--y);right:-14vw;top:-18vw;z-index:0}
+#dot{position:absolute;width:clamp(60px,8vw,120px);aspect-ratio:1;border-radius:50%;background:var(--p);left:4vw;top:clamp(380px,46vw,620px);z-index:0}
+#hero .wrap{z-index:1}
+.kick{font-size:15px;font-weight:700;color:var(--soft)}
+#hero h1{font-size:clamp(44px,7.4vw,104px);margin-top:14px;max-width:12ch}
+#hero h1 .name{position:relative;display:inline-block;font-family:Caveat,cursive;font-weight:700;font-size:1.18em;letter-spacing:0}
+#hero h1 .name::after{content:"";position:absolute;left:-.08em;right:-.08em;bottom:.12em;height:.28em;background:var(--y);z-index:-1;border-radius:4px}
+#hero .lead{font-size:clamp(17px,1.6vw,20px);max-width:52ch;margin-top:20px;color:var(--soft)}
+
+/* player */
+#stage{margin-top:clamp(28px,4vw,48px);position:relative}
+#frame{position:relative;border:6px solid var(--dk);border-radius:clamp(16px,2vw,28px);overflow:hidden;background:var(--dk);box-shadow:clamp(10px,1.4vw,18px) clamp(10px,1.4vw,18px) 0 var(--p);aspect-ratio:16/9}
+#frame video{display:block;width:100%;height:100%;object-fit:cover}
+#play{position:absolute;inset:0;display:grid;place-items:center;border:0;background:transparent;cursor:pointer;padding:0}
+#play span{display:grid;place-items:center;width:clamp(76px,10vw,128px);aspect-ratio:1;border-radius:50%;background:var(--p);border:5px solid var(--dk);box-shadow:0 0 0 0 rgba(231,154,182,.6);animation:pulse 2.4s ease-out infinite}
+#play svg{width:38%;margin-left:8%}
+#play:focus-visible span{outline:4px solid var(--y);outline-offset:4px}
+#frame.on #play{display:none}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(231,154,182,.65)}70%{box-shadow:0 0 0 28px rgba(231,154,182,0)}100%{box-shadow:0 0 0 0 rgba(231,154,182,0)}}
+#hint{margin-top:26px;font-size:15px;color:var(--soft);display:flex;gap:10px 18px;align-items:center;flex-wrap:wrap}
+.btn{min-height:52px;padding:12px 24px;border-radius:999px;border:4px solid var(--dk);background:var(--y);color:var(--dk);font:700 17px Manrope,sans-serif;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:10px;text-decoration:none}
+.btn svg{width:22px;height:22px;flex:none}
+.btn:hover{background:var(--p)}
+.btn:focus-visible{outline:4px solid var(--p);outline-offset:3px}
+.btn.ghost{background:transparent}
+.btn.ghost:hover{background:var(--y)}
+#acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.save-tip{font-size:14px;color:var(--soft);margin-top:12px;max-width:52ch}
+#hint .hand{font-size:26px;color:var(--ink)}
+
+/* números */
+#nums{background:var(--y);color:var(--dk)}
+#nums h2{font-size:clamp(34px,4.6vw,56px);max-width:16ch}
+#grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:clamp(16px,2vw,28px);margin-top:clamp(32px,4vw,56px)}
+.card{background:var(--cr);border:5px solid var(--dk);border-radius:26px;padding:28px 28px 30px;position:relative}
+.card .hand{font-size:28px;line-height:1;padding-right:64px}
+.card .big{font-size:clamp(52px,6vw,84px);margin:6px 0 4px}
+.card p{font-weight:600}
+.card svg{position:absolute;right:22px;top:22px;width:56px;height:56px}
+#nums .note{margin-top:22px;font-size:14px;font-weight:600;opacity:.75}
+
+/* porta */
+#door{background:var(--p);color:var(--dk)}
+#door .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,6vw,90px);align-items:center}
+#scene{position:relative;width:min(100%,380px);aspect-ratio:380/560;margin-inline:auto}
+#nb{position:absolute;inset:0;border-radius:22px;border:6px solid var(--dk);background:repeating-linear-gradient(to bottom,transparent 0 44px,#c9d3e3 44px 47px) 0 64px,var(--cr);transform:rotate(-3deg)}
+#nb .mg{position:absolute;left:24%;top:0;bottom:0;width:3px;background:#e79ab6}
+#nb .holes{position:absolute;left:7%;top:8%;bottom:8%;display:flex;flex-direction:column;justify-content:space-between}
+#nb .holes i{display:block;width:22px;height:22px;border-radius:50%;background:var(--y);border:4px solid var(--dk)}
+#nbw{position:absolute;left:30%;top:13%;width:60%}
+#nbx,#nbh{position:absolute;right:9%;bottom:9%;width:38%}
+#nbx path{stroke-dasharray:1;stroke-dashoffset:var(--draw,0)}
+#nbh{transform:scale(0);transform-origin:50% 60%}
+#door h2{font-size:clamp(34px,4.6vw,58px)}
+#door p{font-size:clamp(17px,1.6vw,20px);margin-top:20px;max-width:46ch;font-weight:500}
+
+/* fim */
+#end .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:clamp(24px,5vw,72px);align-items:end}
+#end h2{font-size:clamp(36px,5vw,64px);max-width:15ch}
+#end p{margin-top:20px;font-size:clamp(17px,1.6vw,20px);max-width:44ch;color:var(--soft)}
+#sign{font-size:clamp(72px,9vw,120px);line-height:1;margin-top:18px}
+#home{position:relative;width:100%;max-width:340px;aspect-ratio:1;justify-self:end}
+#home .c{position:absolute;inset:0;border-radius:50%;background:var(--y)}
+#home svg{position:absolute;inset:18%}
+#home path{stroke-dasharray:1;stroke-dashoffset:var(--draw,1)}
+
+footer{background:var(--dk);color:var(--cr);padding:34px max(5vw,16px)}
+footer .wrap{display:flex;justify-content:space-between;gap:12px 32px;flex-wrap:wrap;font-size:14px}
+footer b{font-weight:700}
+
+.rise{transform:translateY(var(--ty,0px));transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.rise.pre{--ty:36px}
+
+@media (max-width:760px){
+  body{font-size:16px}
+  .band{padding-block:56px}
+  #top{padding-top:10px}
+  #hero{padding-top:84px;padding-bottom:48px}
+  #hero h1{font-size:clamp(38px,11vw,52px);max-width:none}
+  #hero .lead{margin-top:14px}
+  #sun{width:78vw;right:-34vw;top:-22vw}
+  #dot{display:none}
+  #stage{margin-top:24px;margin-inline:calc(-1 * max(5vw,16px) + 10px)}
+  #frame{border-width:4px;border-radius:16px;box-shadow:8px 8px 0 var(--p)}
+  #play span{width:72px;border-width:4px}
+  #acts{margin-top:26px}
+  #acts .btn,#acts2 .btn{flex:1 1 100%}
+  #hint{margin-top:16px}
+  #grid{gap:14px;margin-top:28px}
+  .card{padding:22px 22px 24px;border-width:4px;border-radius:22px}
+  .card .big{font-size:clamp(46px,13vw,64px)}
+  .card svg{width:46px;height:46px;right:18px;top:18px}
+  #door .wrap,#end .wrap{grid-template-columns:minmax(0,1fr)}
+  #scene{width:min(62%,260px)}
+  #door h2,#end h2{font-size:clamp(32px,9vw,42px)}
+  #home{justify-self:center;max-width:200px;margin-top:8px}
+  #sign{font-size:84px}
+  footer .wrap{flex-direction:column}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  #play span{animation:none}
+  .rise,.rise.pre{transition:none;--ty:0px}
+}
+</style>
+</head>
+<body>
+
+<div id="top" aria-hidden="true">
+  <div id="bars"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div>
+  <div id="who">Beatriz Oliveira · psicóloga</div>
+</div>
+
+<header id="hero" class="band">
+  <div id="sun" aria-hidden="true"></div>
+  <div id="dot" aria-hidden="true"></div>
+  <div class="wrap">
+    <p class="kick">Retrospectiva terapêutica 2026</p>
+    <h1>A sua retrospectiva chegou, <span class="name">Paula</span></h1>
+    <p class="lead">Um minuto sobre o caminho que você fez este ano. Escolhe um momento tranquilo, liga o som e aperta o play.</p>
+    <div id="stage">
+      <div id="frame">
+        <video id="vid" src="retrospectiva-paula-2026.mp4" poster="retrospectiva-paula-2026.jpg" playsinline preload="metadata"></video>
+        <button id="play" type="button" aria-label="Assistir à retrospectiva">
+          <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.5v17L20 12z" fill="#242126"/></svg></span>
+        </button>
+      </div>
+    </div>
+    <div id="acts">
+      <a class="btn" id="dl" href="retrospectiva-paula-2026.mp4" download="Retrospectiva Paula 2026.mp4">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg>
+        Baixar o vídeo
+      </a>
+    </div>
+    <p class="save-tip">No iPhone, se o vídeo abrir em vez de baixar, toque em compartilhar e escolha salvar vídeo.</p>
+    <p id="hint"><span class="hand">com som fica mais bonito</span> · 1 minuto · 6 MB</p>
+  </div>
+</header>
+
+<section id="nums" class="band">
+  <div class="wrap">
+    <h2 class="rise pre">O seu 2026 cabe em alguns números</h2>
+    <div id="grid">
+      <div class="card rise pre"><svg viewBox="0 0 56 56" fill="none" stroke="#242126" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 12h40v36H8zM8 22h40M18 6v10M38 6v10" /></svg><div class="hand">o nosso começo</div><div class="big">17 de agosto</div><p>foi ali que a gente começou</p></div>
+      <div class="card rise pre"><svg viewBox="0 0 56 56" fill="none" stroke="#242126" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 6v44M14 10h32v18H14" /></svg><div class="hand"></div><div class="big">18</div><p>sessões desde agosto</p></div>
+      <div class="card rise pre"><svg viewBox="0 0 56 56" fill="none" stroke="#242126" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="28" cy="28" r="20"/><path d="M28 16v13l8 6" /></svg><div class="hand"></div><div class="big">1.080</div><p>minutos pra se escutar e cuidar de você</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="door" class="band">
+  <div class="wrap">
+    <!-- ILUSTRAÇÃO DO MEIO: caderno com correção apagada e coração (universo da Paula; cena 7 do vídeo). -->
+    <div id="scene" aria-hidden="true">
+      <div id="nb">
+        <i class="mg"></i>
+        <div class="holes"><i></i><i></i><i></i><i></i><i></i></div>
+        <svg id="nbw" viewBox="0 0 220 150" fill="none" stroke="#242126" stroke-width="7" stroke-linecap="round"><path d="M4 30C30 18 50 40 76 28S120 18 150 30 196 22 214 28"/><path d="M4 77C34 66 56 88 86 76S140 66 176 78"/><path d="M4 124C30 113 52 133 80 122S118 114 132 122"/></svg>
+        <svg id="nbx" viewBox="0 0 170 170" fill="none" stroke="#d6453d" stroke-width="14" stroke-linecap="round"><path pathLength="1" d="M30 34C70 70 110 110 140 140"/><path pathLength="1" d="M142 30C104 70 66 108 28 142"/></svg>
+        <svg id="nbh" viewBox="0 0 170 160"><path d="M85 148C85 148 12 100 12 52C12 26 32 10 54 10C70 10 80 20 85 32C90 20 100 10 116 10C138 10 158 26 158 52C158 100 85 148 85 148Z" fill="#E79AB6" stroke="#242126" stroke-width="8" stroke-linejoin="round"/></svg>
+      </div>
+    </div>
+    <div class="rise pre">
+      <h2>A gente começou a caminhar junto em agosto</h2>
+      <p>Esse vídeo guarda o começo do que você está construindo. Ele é seu, pra rever quando quiser lembrar de onde você partiu.</p>
+    </div>
+  </div>
+</section>
+
+<section id="end" class="band">
+  <div class="wrap">
+    <div class="rise pre">
+      <h2>Obrigada por me confiar a sua história</h2>
+      <p>Em 2026 a gente construiu bases importantes, e em 2027 seguimos fortalecendo cada passo.</p>
+      <div id="sign" class="hand">Bia</div>
+      <div id="acts2" style="display:flex;gap:12px;flex-wrap:wrap;margin-top:28px">
+        <button class="btn" id="again" type="button">Assistir de novo</button>
+        <a class="btn ghost" href="retrospectiva-paula-2026.mp4" download="Retrospectiva Paula 2026.mp4">Baixar o vídeo</a>
+      </div>
+    </div>
+    <!-- ILUSTRAÇÃO DO FIM: difusor soltando vapor (universo da Paula; cena 9 do vídeo). -->
+    <div id="home" aria-hidden="true">
+      <div class="c"></div>
+      <svg viewBox="0 0 260 420" fill="none" stroke="#242126" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+        <path pathLength="1" d="M130 250C100 215 160 185 130 145C100 105 160 75 130 35"/>
+        <path pathLength="1" d="M92 262C72 236 108 214 88 184"/>
+        <path pathLength="1" d="M168 262C188 236 152 214 172 184"/>
+        <path pathLength="1" d="M58 410H202L184 292H76Z" fill="#F7F1E3"/>
+        <path pathLength="1" d="M76 292C96 268 164 268 184 292" fill="#E79AB6"/>
+        <path pathLength="1" d="M96 352H164"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span><b>Beatriz Oliveira</b> · Psicóloga · CRP 05/62010</span>
+    <span>Esta página foi feita só pra você.</span>
+  </div>
+</footer>
+
+<script>
+{
+  const vid = document.getElementById("vid");
+  const frame = document.getElementById("frame");
+  const start = () => {
+    frame.classList.add("on");
+    vid.controls = true;
+    const p = vid.play();
+    if (p && p.catch) p.catch(() => {});
+  };
+  document.getElementById("play").addEventListener("click", start);
+  document.getElementById("again").addEventListener("click", () => {
+    vid.currentTime = 0;
+    document.getElementById("stage").scrollIntoView({ behavior: "smooth", block: "center" });
+    start();
+  });
+
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const rises = document.querySelectorAll(".rise.pre");
+  if (still || !("IntersectionObserver" in window)) {
+    rises.forEach(el => el.classList.remove("pre"));
+  } else {
+    const io = new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.remove("pre"); io.unobserve(e.target); }
+    }), { rootMargin: "0px 0px -8% 0px" });
+    rises.forEach(el => io.observe(el));
+  }
+
+  const bars = document.querySelectorAll("#bars b");
+  const parts = ["hero", "nums", "door", "end"].map(id => document.getElementById(id));
+  const sun = document.getElementById("sun"), dot = document.getElementById("dot");
+  const nbx = document.getElementById("nbx"), nbh = document.getElementById("nbh");
+  const home = document.getElementById("home");
+  const clamp = v => Math.max(0, Math.min(1, v));
+  const prog = el => { const r = el.getBoundingClientRect(); return clamp((innerHeight - r.top) / (innerHeight + r.height)); };
+
+  let ticking = false;
+  const draw = () => {
+    ticking = false;
+    const y = scrollY;
+    const total = document.documentElement.scrollHeight - innerHeight;
+    const all = total > 0 ? y / total : 1;
+    bars.forEach((b, i) => { b.style.transform = "scaleX(" + clamp(all * 5 - i) + ")"; });
+    if (still) {
+      nbx.style.opacity = 0;
+      nbh.style.transform = "scale(1)";
+      home.style.setProperty("--draw", 0);
+      return;
+    }
+    sun.style.transform = "translateY(" + (y * 0.25) + "px) scale(" + (1 + y / 4000) + ")";
+    dot.style.transform = "translateY(" + (-y * 0.18) + "px)";
+    const d = clamp((prog(parts[2]) - 0.2) / 0.4);
+    nbx.style.setProperty("--draw", 1 - clamp(d * 2.5));
+    nbx.style.opacity = 1 - clamp((d - 0.45) / 0.25);
+    const h = clamp((d - 0.6) / 0.3);
+    nbh.style.transform = "scale(" + h + ") rotate(" + (-12 + h * 12) + "deg)";
+    home.style.setProperty("--draw", 1 - clamp((prog(parts[3]) - 0.05) / 0.25));
+  };
+  const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(draw); } };
+  addEventListener("scroll", onScroll, { passive: true });
+  addEventListener("resize", onScroll);
+  draw();
+}
+</script>
+</body>
+</html>
