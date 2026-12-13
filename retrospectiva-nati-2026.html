@@ -171,13 +171,18 @@ footer b{font-weight:700}
 <section id="nums" class="band">
   <div class="wrap">
     <h2 class="rise pre">O seu 2026 cabe em alguns números</h2>
-    <div id="grid"></div>
+    <div id="grid">
+      <div class="card rise pre"><svg viewBox="0 0 56 56" fill="none" stroke="#242126" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 12h40v36H8zM8 22h40M18 6v10M38 6v10" /></svg><div class="hand">primeiro encontro do ano</div><div class="big">23 de janeiro</div><p>foi ali que 2026 começou pra gente</p></div>
+      <div class="card rise pre"><svg viewBox="0 0 56 56" fill="none" stroke="#242126" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 6v44M14 10h32v18H14" /></svg><div class="hand">cerca de</div><div class="big">45</div><p>sessões ao longo do ano</p></div>
+      <div class="card rise pre"><svg viewBox="0 0 56 56" fill="none" stroke="#242126" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="28" cy="28" r="20"/><path d="M28 16v13l8 6" /></svg><div class="hand">cerca de</div><div class="big">2.700</div><p>minutos pra se escutar e cuidar de você</p></div>
+    </div>
     <p class="note">Sessões e minutos são aproximados.</p>
   </div>
 </section>
 
 <section id="door" class="band">
   <div class="wrap">
+    <!-- ILUSTRAÇÃO DO MEIO: porta e chave (universo da Nati). Trocar pelo símbolo da cena 7 do vídeo de cada paciente. -->
     <div id="scene" aria-hidden="true">
       <div id="jamb"></div>
       <div id="light"><div id="glow"></div><div id="leaf"></div></div>
@@ -202,6 +207,7 @@ footer b{font-weight:700}
         <a class="btn ghost" href="retrospectiva-nati-2026.mp4" download="Retrospectiva Nati 2026.mp4">Baixar o vídeo</a>
       </div>
     </div>
+    <!-- ILUSTRAÇÃO DO FIM: casinha (universo da Nati). Trocar pelo símbolo da cena 9 do vídeo de cada paciente. -->
     <div id="home" aria-hidden="true">
       <div class="c"></div>
       <svg viewBox="0 0 260 250" fill="none" stroke="#242126" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
@@ -223,20 +229,6 @@ footer b{font-weight:700}
 
 <script>
 {
-  const nums = [
-    { pre: "primeiro encontro do ano", big: "23 de janeiro", txt: "foi ali que 2026 começou pra gente",
-      icon: '<path d="M8 12h40v36H8zM8 22h40M18 6v10M38 6v10" />' },
-    { pre: "cerca de", big: "45", txt: "sessões ao longo do ano",
-      icon: '<path d="M14 6v44M14 10h32v18H14" />' },
-    { pre: "cerca de", big: "2.700", txt: "minutos pra se escutar e cuidar de você",
-      icon: '<circle cx="28" cy="28" r="20"/><path d="M28 16v13l8 6" />' }
-  ];
-  const grid = document.getElementById("grid");
-  grid.innerHTML = nums.map(n =>
-    '<div class="card rise pre"><svg viewBox="0 0 56 56" fill="none" stroke="#242126" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
-    n.icon + '</svg><div class="hand">' + n.pre + '</div><div class="big">' + n.big + '</div><p>' + n.txt + '</p></div>'
-  ).join("");
-
   const vid = document.getElementById("vid");
   const frame = document.getElementById("frame");
   const start = () => {
